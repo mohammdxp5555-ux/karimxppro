@@ -1,1 +1,281 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>سرغيني برومكس — بوابة الشحن والسحب الفوري</title>
+  <meta name="description" content="بوابة إلكترونية بإشراف سرغيني برومكس لخدمات الشحن والسحب الفوري وتواصل مباشر عبر واتساب." />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet" />
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" rel="stylesheet" />
+  <style>
+    :root {
+      --red-dark: #450a0a;
+      --red-main: #b91c1c;
+      --red-bright: #ef4444;
+      --gold: #facc15;
+      --text: #f9fafb;
+      --muted: #cbd5e1;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: "Cairo", Tahoma, Arial, sans-serif;
+      background: radial-gradient(circle at top, #7f1d1d 0%, #111827 55%, #090d16 100%);
+      color: var(--text);
+      min-height: 100vh;
+    }
+    .topbar {
+      background: rgba(69, 10, 10, 0.94);
+      border-bottom: 2px solid var(--red-bright);
+      padding: 14px 20px;
+      position: sticky;
+      top: 0;
+      z-index: 20;
+    }
+    .topbar-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 900;
+      font-size: 20px;
+      color: #fff;
+      text-decoration: none;
+    }
+    .brand span {
+      background: var(--gold);
+      color: #450a0a;
+      padding: 2px 10px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 800;
+    }
+    .wa-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: #16a34a;
+      color: #fff;
+      text-decoration: none;
+      padding: 9px 18px;
+      border-radius: 10px;
+      font-weight: 800;
+      font-size: 14px;
+      border: 1px solid #86efac;
+    }
+    .hero {
+      max-width: 1120px;
+      margin: 24px auto;
+      padding: 32px 22px;
+      border-radius: 22px;
+      background: linear-gradient(135deg, rgba(185, 28, 28, 0.95), rgba(69, 10, 10, 0.98));
+      border: 2px solid rgba(250, 204, 21, 0.45);
+      text-align: center;
+    }
+    .hero h1 { margin: 0 0 10px; font-size: 30px; font-weight: 900; }
+    .hero p { margin: 0 auto 18px; max-width: 720px; color: var(--muted); line-height: 1.8; }
+    .badges { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; }
+    .badge {
+      background: rgba(17, 24, 39, 0.75);
+      border: 1px solid rgba(250, 204, 21, 0.45);
+      color: var(--gold);
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 13px;
+    }
+    .container { max-width: 1120px; margin: 0 auto 40px; padding: 0 16px; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 18px; }
+    .card {
+      background: rgba(31, 41, 55, 0.92);
+      border: 1px solid rgba(239, 68, 68, 0.45);
+      border-radius: 18px;
+      padding: 20px;
+    }
+    .card h2 { margin: 0 0 14px; font-size: 20px; color: var(--gold); }
+    .offer-box {
+      background: rgba(69, 10, 10, 0.55);
+      border: 1px solid rgba(250, 204, 21, 0.35);
+      border-radius: 12px;
+      padding: 12px 14px;
+      margin-bottom: 10px;
+    }
+    label { display: block; margin: 10px 0 6px; font-weight: 700; font-size: 14px; }
+    select, input {
+      width: 100%;
+      padding: 11px 12px;
+      border-radius: 10px;
+      border: 1px solid #4b5563;
+      background: #111827;
+      color: #fff;
+      font-family: inherit;
+      font-size: 15px;
+    }
+    .summary {
+      margin-top: 14px;
+      padding: 14px;
+      border-radius: 12px;
+      background: #0f172a;
+      border: 1px dashed rgba(250, 204, 21, 0.5);
+      white-space: pre-line;
+      line-height: 1.8;
+      font-size: 14px;
+    }
+    .actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 14px; }
+    button, .send-btn {
+      flex: 1;
+      min-width: 160px;
+      padding: 12px 16px;
+      border-radius: 10px;
+      border: none;
+      font-family: inherit;
+      font-weight: 800;
+      font-size: 15px;
+      cursor: pointer;
+      text-align: center;
+      text-decoration: none;
+    }
+    button { background: var(--red-bright); color: #fff; }
+    .send-btn { background: #16a34a; color: #fff; }
+    .status { margin-top: 10px; font-size: 13px; color: #86efac; min-height: 20px; }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="#">
+        <i class="fa-solid fa-bolt"></i>
+        سرغيني برومكس
+        <span>الشحن والسحب</span>
+      </a>
+      <a class="wa-btn" id="topWa" href="https://wa.me/212605961195" target="_blank" rel="noopener">
+        <i class="fa-brands fa-whatsapp"></i>
+        0605961195
+      </a>
+    </div>
+  </header>
 
+  <section class="hero">
+    <h1>بوابة سرغيني برومكس للشحن والسحب الفوري</h1>
+    <p>تنفيذ سريع للطلبات وتواصل مباشر عبر واتساب مع دعم منصات متعددة وعروض إيداع مختارة.</p>
+    <div class="badges">
+      <span class="badge">1xpet</span>
+      <span class="badge">Linbet</span>
+      <span class="badge">mellbet</span>
+      <span class="badge">xparibet</span>
+      <span class="badge">goobet</span>
+    </div>
+  </section>
+
+  <main class="container">
+    <div class="grid">
+      <section class="card">
+        <h2><i class="fa-solid fa-gift"></i> العروض والمزايا</h2>
+        <div class="offer-box">
+          <strong>عرض 100 درهم:</strong> شحن سريع مع تأكيد فوري عبر واتساب.
+        </div>
+        <div class="offer-box">
+          <strong>عرض 200 درهم:</strong> أولوية في المعالجة والمتابعة المباشرة.
+        </div>
+        <div class="offer-box">
+          <strong>قنوات الدعم:</strong> واتساب 0605961195 (صفحة Serghini Dépôt Retrait).
+        </div>
+      </section>
+
+      <section class="card">
+        <h2><i class="fa-solid fa-calculator"></i> حاسبة الطلبات</h2>
+        <label for="opType">نوع العملية</label>
+        <select id="opType">
+          <option value="شحن">شحن (إيداع)</option>
+          <option value="سحب">سحب</option>
+        </select>
+
+        <label for="platform">المنصة</label>
+        <select id="platform">
+          <option value="1xpet">1xpet</option>
+          <option value="Linbet">Linbet</option>
+          <option value="mellbet">mellbet</option>
+          <option value="xparibet">xparibet</option>
+          <option value="goobet">goobet</option>
+        </select>
+
+        <label for="amount">المبلغ (درهم)</label>
+        <input id="amount" type="number" min="10" step="10" value="200" />
+
+        <label for="playerId">المعرّف / ID (اختياري)</label>
+        <input id="playerId" type="text" placeholder="أدخل ID الحساب إن توفر" />
+
+        <div class="summary" id="summaryBox"></div>
+
+        <div class="actions">
+          <button type="button" id="copyBtn">
+            <i class="fa-regular fa-copy"></i> نسخ نص الطلب
+          </button>
+          <a class="send-btn" id="waSendBtn" href="#" target="_blank" rel="noopener">
+            <i class="fa-brands fa-whatsapp"></i> إرسال الطلب
+          </a>
+        </div>
+        <div class="status" id="statusMsg"></div>
+      </section>
+    </div>
+  </main>
+
+  <script>
+    const PHONE = "212605961195";
+    const opType = document.getElementById("opType");
+    const platform = document.getElementById("platform");
+    const amount = document.getElementById("amount");
+    const playerId = document.getElementById("playerId");
+    const summaryBox = document.getElementById("summaryBox");
+    const waSendBtn = document.getElementById("waSendBtn");
+    const copyBtn = document.getElementById("copyBtn");
+    const statusMsg = document.getElementById("statusMsg");
+
+    function buildOrderText() {
+      const val = Math.max(0, Number(amount.value || 0));
+      const offerTag = opType.value === "شحن" && (val === 100 || val === 200)
+        ? `\nالعرض: مشمول بعرض ${val} درهم`
+        : "";
+      const idLine = playerId.value.trim() ? `\nID: ${playerId.value.trim()}` : "";
+      return `طلب ${opType.value} — سرغيني برومكس\nالمنصة: ${platform.value}\nالمبلغ: ${val} درهم${offerTag}${idLine}`;
+    }
+
+    function refreshOrder() {
+      const text = buildOrderText();
+      summaryBox.textContent = text;
+      waSendBtn.href = `https://wa.me/${PHONE}?text=${encodeURIComponent(text)}`;
+    }
+
+    copyBtn.addEventListener("click", async () => {
+      const text = buildOrderText();
+      try {
+        await navigator.clipboard.writeText(text);
+        statusMsg.textContent = "تم نسخ نص الطلب بنجاح.";
+      } catch {
+        const ta = document.createElement("textarea");
+        ta.value = text;
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand("copy");
+        document.body.removeChild(ta);
+        statusMsg.textContent = "تم نسخ نص الطلب.";
+      }
+    });
+
+    [opType, platform, amount, playerId].forEach((el) => {
+      el.addEventListener("input", refreshOrder);
+      el.addEventListener("change", refreshOrder);
+    });
+
+    refreshOrder();
+  </script>
+</body>
+</html>
